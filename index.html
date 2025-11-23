@@ -1,0 +1,127 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskHub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header with Title and Dark Mode Toggle -->
+        <header class="app-header">
+            <h1><i class="fas fa-tasks"></i> TaskHub</h1>
+            <button id="darkModeToggle" class="dark-mode-toggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+
+        <!-- Progress Tracker -->
+        <div class="progress-section">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text">
+                <span id="completedTasks">0</span> of <span id="totalTasks">0</span> tasks completed
+            </div>
+        </div>
+
+        <!-- Search and Filter Section -->
+        <div class="search-filter-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search tasks...">
+            </div>
+            <div class="filter-controls">
+                <select id="priorityFilter">
+                    <option value="all">All Priorities</option>
+                    <option value="high">High Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="low">Low Priority</option>
+                </select>
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="work">Work</option>
+                    <option value="personal">Personal</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="health">Health</option>
+                    <option value="other">Other</option>
+                </select>
+                <select id="sortBy">
+                    <option value="dateCreated">Date Created</option>
+                    <option value="dueDate">Due Date</option>
+                    <option value="priority">Priority</option>
+                    <option value="name">Name</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Task Input Section -->
+        <div class="task-input-section">
+            <div class="input-row">
+                <input type="text" id="newTask" placeholder="Enter task name...">
+                <input type="date" id="dueDate">
+                <select id="priority">
+                    <option value="low">Low Priority</option>
+                    <option value="medium">Medium Priority</option>
+                    <option value="high">High Priority</option>
+                </select>
+                <select id="category">
+                    <option value="work">Work</option>
+                    <option value="personal">Personal</option>
+                    <option value="shopping">Shopping</option>
+                    <option value="health">Health</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="subtask-input">
+                <input type="text" id="subtaskInput" placeholder="Add subtask (optional)">
+                <button id="addSubtaskBtn" class="btn-secondary">
+                    <i class="fas fa-plus"></i> Add Subtask
+                </button>
+            </div>
+            <div id="subtasksList" class="subtasks-list"></div>
+            <button id="addTaskBtn" class="btn-primary">
+                <i class="fas fa-plus"></i> Add Task
+            </button>
+        </div>
+
+        <!-- Task List -->
+        <div class="task-list-container">
+            <ul class="task-list" id="taskList">
+                <!-- Tasks will be dynamically added here -->
+            </ul>
+            <div class="no-tasks" id="noTasksMessage">
+                <i class="fas fa-clipboard-list"></i>
+                <p>No tasks yet. Add your first task above!</p>
+            </div>
+        </div>
+
+        <!-- Warning Message -->
+        <div class="warning" id="warningMessage">
+            <i class="fas fa-exclamation-triangle"></i>
+            <span>You must select a task to perform this action.</span>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-buttons">
+            <button id="editTaskBtn" class="btn-secondary">
+                <i class="fas fa-edit"></i> Edit Task
+            </button>
+            <button id="markDoneBtn" class="btn-secondary">
+                <i class="fas fa-check"></i> Mark as Done
+            </button>
+            <button id="removeTaskBtn" class="btn-danger">
+                <i class="fas fa-trash"></i> Remove Task
+            </button>
+        </div>
+
+        <!-- Notification Container -->
+        <div id="notificationContainer" class="notification-container"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
